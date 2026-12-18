@@ -1,0 +1,12 @@
+-- oink.industries
+-- lua source: addons/mutiny/lua/mutiny_jobs/raids/sh_raids.lua
+RAID_SYSTEM = RAID_SYSTEM or {}
+
+RAID_SYSTEM.STATE_NONE = 0
+RAID_SYSTEM.STATE_ACTIVE = 1
+RAID_SYSTEM.STATE_WON = 2
+RAID_SYSTEM.STATE_LOST = 3
+
+RAID_SYSTEM.TYPE_PERSONAL = 1
+RAID_SYSTEM.TYPE_GANG = 2
+

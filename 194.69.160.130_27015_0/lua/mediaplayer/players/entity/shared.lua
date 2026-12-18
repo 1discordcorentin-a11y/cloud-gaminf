@@ -1,0 +1,122 @@
+-- oink.industries
+-- lua source: lua/mediaplayer/players/entity/shared.lua
+--[[
+  Media Player Redux
+  Copyright (c) 2014–2026 GMod Media Player authors
+
+  Originally created by Samuel Maddock
+  (https://github.com/samuelmaddock/gm-mediaplayer)
+
+  This file is part of the Media Player Redux project
+  (https://github.com/PurrCoding/gm-mediaplayer)
+
+  Licensed under the MIT License.
+  See LICENSE.md in the project root for the full license text.
+  The copyright notice and this permission notice must be retained
+  in all copies or substantial portions of the Software.
+]]
+
+include "sh_meta.lua"
+
+DEFINE_BASECLASS( "mp_base" )
+
+--[[---------------------------------------------------------
+	Entity Media Player
+-----------------------------------------------------------]]
+
+local MEDIAPLAYER = MEDIAPLAYER
+MEDIAPLAYER.Name = "entity"
+
+function MEDIAPLAYER:IsValid()
+	if not BaseClass.IsValid(self) then
+		return false
+	end
+
+	local ent = self.Entity
+
+	if ent then
+		return IsValid(ent)
+	end
+
+	-- Client may still be waiting on the entity to be created by the network;
+	-- let's just say it's valid until the entity is setup
+	return true
+end
+
+function MEDIAPLAYER:Init(...)
+	BaseClass.Init(self, ...)
+
+	if SERVER then
+		-- Manually manage listeners by default
+		self._TransmitState = TRANSMIT_NEVER
+	end
+end
+
+function MEDIAPLAYER:SetEntity(ent)
+	self.Entity = ent
+
+	if SERVER then
+		local creator = ent:GetCreator()
+
+		if IsValid(creator) and creator:IsPlayer() then
+			self:SetOwner(creator)
+		end
+	else
+		-- Setup hooks for drawing the screen onto the entity
+		hook.Add( "HUDPaint", self, self.DrawFullscreen )
+		hook.Add( "PostDrawOpaqueRenderables", self, self.Draw )
+	end
+end
+
+function MEDIAPLAYER:GetEntity()
+	-- Clients may wait for the entity to become valid
+	if CLIENT and self._EntIndex then
+		local ent = Entity(self._EntIndex)
+
+		if IsValid(ent) and ent ~= NULL then
+			ent:InstallMediaPlayer(self)
+			self._EntIndex = nil
+		else
+			return nil
+		end
+	end
+
+	return self.Entity
+end
+
+function MEDIAPLAYER:GetPos()
+	return IsValid(self.Entity) and self.Entity:GetPos() or Vector(0,0,0)
+end
+
+function MEDIAPLAYER:Think()
+	BaseClass.Think(self)
+
+	local ent = self:GetEntity()
+
+	if IsValid(ent) then
+		-- Lua refresh fix
+		if ent._mp ~= self then
+			self:Remove()
+		end
+	elseif SERVER then
+		-- Only remove on the server since the client may still be connecting
+		-- and the entity will be created when they finish.
+		self:Remove()
+	end
+end
+
+function MEDIAPLAYER:Remove()
+	-- remove draw hooks
+	if CLIENT then
+		hook.Remove( "HUDPaint", self )
+		hook.Remove( "PostDrawOpaqueRenderables", self )
+	end
+
+	-- remove reference to media player installed on entity
+	if self.Entity then
+		self.Entity._mp = nil
+	end
+
+	BaseClass.Remove(self)
+end
+

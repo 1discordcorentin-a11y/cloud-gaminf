@@ -1,0 +1,167 @@
+-- oink.industries
+-- lua source: lua/mediaplayer/services/gdrive/cl_init.lua
+--[[
+  Media Player Redux
+  Copyright (c) 2014–2026 GMod Media Player authors
+
+  Originally created by Samuel Maddock
+  (https://github.com/samuelmaddock/gm-mediaplayer)
+
+  This file is part of the Media Player Redux project
+  (https://github.com/PurrCoding/gm-mediaplayer)
+
+  Licensed under the MIT License.
+  See LICENSE.md in the project root for the full license text.
+  The copyright notice and this permission notice must be retained
+  in all copies or substantial portions of the Software.
+]]
+
+include "shared.lua"
+
+DEFINE_BASECLASS( "mp_service_browser" )
+
+local PREVIEW_URL = "https://drive.google.com/file/d/%s/preview?autoplay=true"
+
+local JS_Interface = [[
+	(async () => {
+		var player = YT.get("ucc-2");
+
+		var done = false;
+		player.addEventListener("onStateChange", function (event) {
+			if (event.data == YT.PlayerState.PLAYING && !done) {
+				done = true;
+
+				window.MediaPlayer = player
+			}
+		})
+	})();
+]]
+
+
+function SERVICE:OnBrowserReady( browser )
+
+	-- Resume paused player
+	if self._Paused then
+		self.Browser:RunJavascript( [[
+			if(window.MediaPlayer) {
+				MediaPlayer.playVideo()
+			}
+		]] )
+
+		self._Paused = nil
+		return
+	end
+
+	BaseClass.OnBrowserReady( self, browser )
+
+	local videoId = self:GetGoogleDriveId()
+	local url = PREVIEW_URL:format(videoId)
+
+	browser:OpenURL( url )
+	browser.OnDocumentReady = function(pnl)
+		browser:QueueJavascript( JS_Interface )
+	end
+
+end
+
+do -- Player Controls
+	local JS_Pause = [[
+		if(window.MediaPlayer) {
+			MediaPlayer.pauseVideo()
+		}
+	]]
+	local JS_Volume = [[
+		if (window.MediaPlayer) {
+			if (MediaPlayer.isMuted()) {
+				MediaPlayer.unMute();
+			}
+
+			MediaPlayer.setVolume(%s * 100)
+		}
+	]]
+
+	local JS_Seek = [[
+		if (window.MediaPlayer) {
+			var seekTime = %s
+			var curTime = MediaPlayer.getCurrentTime()
+
+			var diffTime = Math.abs(curTime - seekTime)
+			if (diffTime > 5) {
+				MediaPlayer.seekTo(seekTime, true)
+			}
+		}
+	]]
+
+	function SERVICE:Pause()
+		BaseClass.Pause( self )
+
+		if IsValid(self.Browser) then
+			self.Browser:RunJavascript(JS_Pause)
+			self._Paused = true
+		end
+
+	end
+
+	function SERVICE:SetVolume( volume )
+		if not IsValid(self.Browser) then return end
+		local js = JS_Volume:format( volume )
+		self.Browser:RunJavascript(js)
+	end
+
+	function SERVICE:Sync()
+
+		local seekTime = self:CurrentTime()
+		if IsValid(self.Browser) and self:IsTimed() and seekTime > 0 then
+			self.Browser:RunJavascript(JS_Seek:format(seekTime))
+		end
+	end
+end
+
+function SERVICE:IsMouseInputEnabled()
+	return IsValid( self.Browser )
+end
+
+do	-- Metadata Prefech
+	local METADATA_JS = [[
+		(async  () => {
+			var player = YT.get("ucc-2");
+
+			player.addEventListener("onReady", function() {
+				player.setVolume(0)
+			})
+
+			var done = false;
+			player.addEventListener("onStateChange", function(event) {
+				if (event.data == YT.PlayerState.PLAYING && !done) {
+					done = true;
+
+					var title = document.querySelector("meta[property='og:title']").getAttribute("content");
+					var metadata = {
+						duration: player.getDuration(),
+						title: title
+					}
+
+					console.log("METADATA:" + JSON.stringify(metadata))
+				}
+			})
+		})();
+	]]
+
+	function SERVICE:PreRequest( callback )
+		local trackid = self:GetGoogleDriveId()
+
+		self:DHTMLPrefetch(callback, {
+			url = PREVIEW_URL:format(trackid),
+			js = METADATA_JS
+		})
+	end
+
+	function SERVICE:OnPrefetchError( errmsg, callback )
+		callback(("Google Drive Error: %s"):format(errmsg))
+	end
+
+	function SERVICE:NetWriteRequest()
+		net.WriteString( self._metaTitle or "Unknown" )
+		net.WriteUInt( self._metaDuration or 0, 16 )
+	end
+end

@@ -1,0 +1,87 @@
+-- oink.industries
+-- lua source: addons/mutiny/lua/titlestore_core/config/sh_translation.lua
+
+	TitleStore.Core.Translation["TitleStore"] = "Title Store"
+
+	TitleStore.Core.Translation["Title"] = "Title"
+	TitleStore.Core.Translation["Animation"] = "Animation"
+	TitleStore.Core.Translation["Spin"] = "Spin"
+	TitleStore.Core.Translation["Font"] = "Font"
+	TitleStore.Core.Translation["Color"] = "Color"
+	TitleStore.Core.Translation["Rainbow"] = "Rainbow"
+	TitleStore.Core.Translation["Refund"] = "Refund"
+	TitleStore.Core.Translation["None"] = "None"
+	TitleStore.Core.Translation["Save"] = "Save"
+	TitleStore.Core.Translation["Yes"] = "Yes"
+	TitleStore.Core.Translation["No"] = "No"
+	TitleStore.Core.Translation["Next"] = "Next"
+	TitleStore.Core.Translation["Previous"] = "Previous"
+	TitleStore.Core.Translation["Cancel"] = "Cancel"
+	TitleStore.Core.Translation["Select"] = "Select"
+	TitleStore.Core.Translation["Remove"] = "Remove"
+	TitleStore.Core.Translation["Close"] = "Close"
+	TitleStore.Core.Translation["Purchase"] = "Purchase"
+	TitleStore.Core.Translation["NoTitleSelected"] = "No title selected."
+	TitleStore.Core.Translation["NoAnimationSelected"] = "No animation selected."
+
+	TitleStore.Core.Translation["Info"] = "Info"
+	TitleStore.Core.Translation["Preview"] = "Preview"
+	TitleStore.Core.Translation["Modify"] = "Modify"
+	TitleStore.Core.Translation["ConfirmPurchase"] = "Confirm Purchase"
+	TitleStore.Core.Translation["NoAccess"] = "You do not have access to this."
+	TitleStore.Core.Translation["CannotAfford"] = "You cannot afford this."
+	TitleStore.Core.Translation["Free"] = "Free"
+	TitleStore.Core.Translation["CustomTitle"] = "Custom title"
+
+	TitleStore.Core.Translation["CharLimit"] = "Custom Titles should be a maximum of %s characters long."
+	TitleStore.Core.Translation["TitleOwned"] = "Title Already Owned."
+	TitleStore.Core.Translation["TitlePurchased"] = "Title Successfully Purchased."
+	TitleStore.Core.Translation["AffordTitle"] = "You cannot afford this title."
+	TitleStore.Core.Translation["NoTitleToSelect"] = "There is no title to select."
+
+	TitleStore.Core.Translation["TitleNoAccess"] = "You do not have access to the title '%s'."
+	TitleStore.Core.Translation["SelectedTitle"] = "Selected Title:"
+	TitleStore.Core.Translation["SelectedAnimation"] = "Selected Animation:"
+	TitleStore.Core.Translation["SelectATitle"] = "You have to select a title."
+	TitleStore.Core.Translation["SelectAnAnimation"] = "You have to select an animation."
+	TitleStore.Core.Translation["NotifyTitlesCommand"] = "You can use !titles to access and manage your titles."
+	TitleStore.Core.Translation["CustomCustomCheck"] = "You cannot buy a custom title."
+
+	TitleStore.Core.Translation["Settings"] = "Settings"
+	TitleStore.Core.Translation["TitlesRange"] = "Titles Range"
+	TitleStore.Core.Translation["TitlesRangeDesc"] = "How far away can you see players titles?"
+	TitleStore.Core.Translation["OwnedTitleVisible"] = "OWN TITLE VISIBLE"
+	TitleStore.Core.Translation["OwnedTitleVisibleDesc"] = "If yes, you can see your own title, if no, you cannot."
+	TitleStore.Core.Translation["OthersAnimationsVisible"] = "ANIMATIONS VISIBLE"
+	TitleStore.Core.Translation["OthersAnimationsVisibleDesc"] =  "If yes, you can see title animations, if no, you cannot."
+	TitleStore.Core.Translation["OthersTitlesVisible"] = "OTHERS TITLES VISIBLE"
+	TitleStore.Core.Translation["OthersTitlesVisibleDesc"] = "If yes, you can see players titles, if no, you cannot."
+	TitleStore.Core.Translation["TitleEnabled"] = "TITLE ENABLED"
+	TitleStore.Core.Translation["TitleEnabledDesc"] = "If yes, players can see your title, if no, people cannot."
+
+	TitleStore.Core.Translation["RefundOwnTitle"] = "Refund title for %s?"
+	TitleStore.Core.Translation["NoTitleToRefund"] = "There is no title to refund."
+	TitleStore.Core.Translation["NoTitlesOwned"] = "You do not own any titles."
+
+	TitleStore.Core.Translation["Add"] = "Add"
+	TitleStore.Core.Translation["NoTitles"] = "User owns no titles"
+
+	TitleStore.Core.Translation["RefundUser"] = "Refund Players title for %s?"
+	TitleStore.Core.Translation["RefundedUser"] = "Refunded players title."
+	TitleStore.Core.Translation["RemoveUserTitle"] = "Remove players title?"
+	TitleStore.Core.Translation["RemovedUserTitle"] = "Removed players title."
+	TitleStore.Core.Translation["NeedToApplyTitle"] = "You need to apply the titles text."
+	TitleStore.Core.Translation["SelectTitle"] = "Select Title"
+
+	TitleStore.Core.Translation["InvalidRainbow"] = "You cannot use rainbow, you trying to cheat?"
+	TitleStore.Core.Translation["InvalidSpin"] = "You cannot use spin, you trying to cheat?"
+	TitleStore.Core.Translation["InvalidAnimation"] = "Invalid Animation, you trying to cheat?"
+	TitleStore.Core.Translation["InvalidFont"] = "You cannot use this font, you trying to cheat?"
+
+	TitleStore.Core.Translation["StaffWarning"] = "Staff Warning: %s seems to be trying to use clientside lua give themselves a title they cannot use. Their attempt failed but they could try other malicious things."
+
+	TitleStore.Core.Translation["SQLTransfered"] = "Successfully transfering title data. (May take a few seconds.)"
+	TitleStore.Core.Translation["SQLEmpty"] = "SQL table is empty, MySQL Data has also been removed."
+	TitleStore.Core.Translation["MYSQLempty"] = "You do not have your MySQL Details set."
+
+
